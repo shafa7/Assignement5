@@ -3,16 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { UserContext } from '../context/UserContext';
 
 const UserList = () => {
-  const { users, dispatch } = useContext(UserContext); // useContext for data and dispatch
+  const { users, dispatch } = useContext(UserContext);
   const navigate = useNavigate();
 
-  // useRef hooks to access input fields
   const nameRef = useRef(null);
   const ageRef = useRef(null);
 
-  // useMemo to display total number of users
   const totalUsers = useMemo(() => {
-    console.log('Calculating total users...'); // Check memoization effect
     return users.length;
   }, [users.length]);
 
@@ -23,7 +20,6 @@ const UserList = () => {
 
     if (name && age) {
       dispatch({ type: 'ADD_USER', payload: { name, age } });
-      // Clear inputs using useRef
       nameRef.current.value = '';
       ageRef.current.value = '';
     }
@@ -41,38 +37,60 @@ const UserList = () => {
     <div>
       <h3>Registered Users ({totalUsers})</h3>
 
-      {/* User List */}
-      <ul style={{ listStyle: 'none', padding: 0 }}>
-        {users.map(user => (
-          <li key={user.id} style={{ border: '1px solid #ccc', margin: '10px 0', padding: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            {user.name} (Age: {user.age})
-            <div>
-              <button onClick={() => handleViewProfile(user.id)} style={{ marginRight: '10px' }}>View Profile</button>
-              <button onClick={() => handleRemoveUser(user.id)}>Remove User</button>
-            </div>
-          </li>
-        ))}
-      </ul>
+      {/* User List in Tabular Format */}
+      <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+        <thead>
+          <tr style={{ background: '#f2f2f2' }}>
+            <th style={{ border: '1px solid #ddd', padding: '8px' }}>ID</th>
+            <th style={{ border: '1px solid #ddd', padding: '8px' }}>Name</th>
+            <th style={{ border: '1px solid #ddd', padding: '8px' }}>Age</th>
+            <th style={{ border: '1px solid #ddd', padding: '8px' }}>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {users.map(user => (
+            <tr key={user.id}>
+              <td style={{ border: '1px solid #ddd', padding: '8px', fontWeight: 'bold' }}>{user.id}</td>
+              <td style={{ border: '1px solid #ddd', padding: '8px' }}>{user.name}</td>
+              <td style={{ border: '1px solid #ddd', padding: '8px' }}>{user.age}</td>
+              <td style={{ border: '1px solid #ddd', padding: '8px' }}>
+                <button 
+                  onClick={() => handleViewProfile(user.id)} 
+                  style={{ marginRight: '10px', padding: '5px 10px' }}
+                >
+                  View Profile
+                </button>
+                <button 
+                  onClick={() => handleRemoveUser(user.id)} 
+                  style={{ padding: '5px 10px' }}
+                >
+                  Remove User
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
       {/* Add New User Form */}
-      <hr />
+      <hr style={{ marginTop: '20px' }} />
       <h4>Add New User</h4>
       <form onSubmit={handleAddUser}>
         <input
           type="text"
           placeholder="Name"
-          ref={nameRef} // useRef
+          ref={nameRef}
           required
-          style={{ marginRight: '10px' }}
+          style={{ marginRight: '10px', padding: '8px' }}
         />
         <input
           type="number"
           placeholder="Age"
-          ref={ageRef} // useRef
+          ref={ageRef}
           required
-          style={{ marginRight: '10px' }}
+          style={{ marginRight: '10px', padding: '8px' }}
         />
-        <button type="submit">Add User</button>
+        <button type="submit" style={{ padding: '8px 15px' }}>Add User</button>
       </form>
     </div>
   );

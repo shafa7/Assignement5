@@ -5,6 +5,7 @@ import NavBar from './components/NavBar';
 import Home from './components/Home';
 import UserList from './components/UserList';
 import Profile from './components/Profile';
+import ProfileSearch from './components/ProfileSearch';
 
 const App = () => {
   return (
@@ -15,8 +16,9 @@ const App = () => {
           <Routes>
             <Route path="/home" element={<Home />} />
             <Route path="/users" element={<UserList />} />
-            <Route path="/profile/:id" element={<Profile />} />
-            <Route path="/" element={<Home />} /> {/* Default route */}
+            <Route path="/profile" element={<ProfileSearch />} /> {/* Static Search Page */}
+            <Route path="/profile/:id" element={<Profile />} />   {/* Dynamic Detail Page */}
+            <Route path="/" element={<Home />} />
           </Routes>
         </div>
       </UserProvider>
